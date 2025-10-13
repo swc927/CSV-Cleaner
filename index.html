@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CSV Cleaner by SWC</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>CSV Cleaner <span class="by">by SWC</span></h1>
+      <div class="actions">
+        <button id="btnExport" class="btn" disabled>Export cleaned CSV</button>
+        <a id="downloadLink" class="invisible"></a>
+      </div>
+    </header>
+
+    <section class="uploader">
+      <div class="dropzone" id="dropzone">
+        <input id="fileInput" type="file" accept=".csv,text/csv"/>
+        <p><strong>Drop a CSV here or click to select</strong></p>
+        <p class="hint">No data leaves your browser</p>
+      </div>
+    </section>
+
+    <section class="controls card">
+      <h2>Cleaning rules</h2>
+      <div class="grid">
+        <label class="switch">
+          <input id="trimSpaces" type="checkbox" checked>
+          <span>Trim leading and trailing spaces</span>
+        </label>
+
+        <label class="switch">
+          <input id="collapseSpaces" type="checkbox" checked>
+          <span>Collapse multiple spaces to one</span>
+        </label>
+
+        <label class="switch">
+          <input id="lowercaseEmails" type="checkbox" checked>
+          <span>Lowercase emails</span>
+        </label>
+
+        <label class="switch">
+          <input id="normalisePhones" type="checkbox" checked>
+          <span>Normalise phone numbers</span>
+        </label>
+
+        <label class="switch">
+          <input id="removeEmoji" type="checkbox">
+          <span>Remove emoji</span>
+        </label>
+
+        <label class="switch">
+          <input id="stripNonAscii" type="checkbox">
+          <span>Strip non ASCII</span>
+        </label>
+
+        <label class="switch">
+          <input id="removeEmptyRows" type="checkbox" checked>
+          <span>Remove empty rows</span>
+        </label>
+
+        <div class="field">
+          <label for="dedupeSelect">Dedupe by columns</label>
+          <select id="dedupeSelect" multiple size="4"></select>
+          <small>Select one or more columns to remove duplicates</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview card">
+      <div class="previewHead">
+        <h2>Preview</h2>
+        <div class="meta">
+          <span id="rowsCount">0 rows</span>
+          <span id="colsCount">0 columns</span>
+        </div>
+      </div>
+      <div class="tableWrap">
+        <table id="table" class="table"></table>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <button id="btnReset" class="btn ghost">Reset</button>
+      <span class="note">All processing happens locally</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

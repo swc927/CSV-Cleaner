@@ -104,9 +104,9 @@ function cleanCell(val, header) {
   if (els.lowercaseEmails.checked && isEmail(v)) v = v.toLowerCase();
   if (els.normalisePhones.checked) {
     // If header suggests phone
-    const isPhoneHeader = /phone|mobile|tel|contact/i.test(header || '');
-    const looksPhone = /[\d\s()+-]{7,}/.test(v);
-    if (isPhoneHeader || looksPhone) v = normalisePhone(v);
+    const isPhoneHeader = /(?:^|[\W_])(?:phone|mobile|tel|telephone|cell|contact(?:[ _-]*(?:number|no))?)(?:$|[\W_])/i.test(header || '');
+    const looksPhone = /^\+?[\d\s()-]+$/.test(v) && v.replace(/\D/g, "").length >= 7;
+    if (isPhoneHeader && looksPhone) v = normalisePhone(v);
   }
 
   return v;
